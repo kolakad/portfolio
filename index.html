@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sodiq Kolawole Kadiri, Business Intelligence Associate</title>
+<meta name="description" content="Portfolio of Sodiq Kolawole Kadiri, Business Intelligence Associate. Dashboards, analytics, and reporting work across IT operations, HR, and CX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17;
+    --surface:#111726;
+    --surface-2:#171f33;
+    --line:#26304a;
+    --line-soft:#1c2438;
+    --text:#e8ecf5;
+    --text-dim:#95a0bd;
+    --text-faint:#5c6787;
+    --purple:#7c6cff;
+    --purple-dim:#4d3fc9;
+    --teal:#29d9c4;
+    --amber:#f5a94e;
+    --coral:#ff6b5e;
+    --radius:8px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', system-ui, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  h1,h2,h3,.display{font-family:'Space Grotesk', sans-serif;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  img{max-width:100%; display:block;}
+
+  /* background texture */
+  body{
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(124,108,255,0.10), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(41,217,196,0.07), transparent 40%);
+    background-attachment:fixed;
+  }
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,14,23,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px;}
+  .brand .mark{
+    width:30px; height:30px; border-radius:6px;
+    background:linear-gradient(135deg, var(--purple), var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600; color:#0a0e17;
+  }
+  nav.links{display:flex; gap:28px; font-size:14px; color:var(--text-dim);}
+  nav.links a{transition:color .15s;}
+  nav.links a:hover{color:var(--text);}
+  .nav-cta{
+    font-size:13px; font-family:'IBM Plex Mono', monospace;
+    padding:8px 14px; border:1px solid var(--purple); border-radius:6px;
+    color:var(--text); white-space:nowrap; transition:background .15s;
+  }
+  .nav-cta:hover{background:rgba(124,108,255,0.12);}
+  .nav-mobile-hide{display:flex;}
+  @media (max-width:760px){ .nav-mobile-hide{display:none;} }
+
+  /* HERO */
+  .hero{padding:72px 0 64px;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--teal); margin-bottom:16px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .dot-live{
+    width:7px; height:7px; border-radius:50%; background:var(--teal);
+    box-shadow:0 0 0 0 rgba(41,217,196,.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(41,217,196,.5);}
+    70%{box-shadow:0 0 0 8px rgba(41,217,196,0);}
+    100%{box-shadow:0 0 0 0 rgba(41,217,196,0);}
+  }
+  h1.headline{
+    font-size:clamp(32px, 4.4vw, 50px);
+    line-height:1.08; font-weight:600; letter-spacing:-0.01em;
+    margin-bottom:20px;
+  }
+  h1.headline .accent{color:var(--purple);}
+  .sub{color:var(--text-dim); font-size:16.5px; max-width:52ch; margin-bottom:28px;}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    font-size:14px; padding:11px 18px; border-radius:6px; font-weight:500;
+    display:inline-flex; align-items:center; gap:8px; transition:all .15s;
+  }
+  .btn-primary{background:var(--purple); color:#0a0e17;}
+  .btn-primary:hover{background:#8f81ff;}
+  .btn-outline{border:1px solid var(--line); color:var(--text);}
+  .btn-outline:hover{border-color:var(--text-dim);}
+
+  /* Live ops tile - signature hero element */
+  .tile{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:20px; position:relative; overflow:hidden;
+  }
+  .tile::before{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(124,108,255,0.06), transparent 40%);
+    pointer-events:none;
+  }
+  .tile-head{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:16px; font-size:12px; color:var(--text-faint);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .tile-head .status{color:var(--teal); display:flex; align-items:center; gap:6px;}
+  .tile-body{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .tile-card{
+    background:var(--surface-2); border:1px solid var(--line-soft); border-radius:8px;
+    padding:14px;
+  }
+  .tile-card .label{font-size:11px; color:var(--text-faint); margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em;}
+  .tile-card .num{font-family:'IBM Plex Mono', monospace; font-size:22px; font-weight:600;}
+  .tile-card .num.up{color:var(--teal);}
+  .tile-card .num.warn{color:var(--coral);}
+  .tile-full{grid-column:1/-1;}
+  .bars{display:flex; flex-direction:column; gap:8px; margin-top:8px;}
+  .bar-row{display:flex; align-items:center; gap:8px; font-size:11px; color:var(--text-dim);}
+  .bar-track{flex:1; height:8px; background:var(--line-soft); border-radius:4px; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:4px;}
+
+  /* STATS STRIP */
+  .stats{
+    border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);
+    padding:32px 0;
+  }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:left;
+  }
+  @media (max-width:700px){ .stats-grid{grid-template-columns:repeat(2,1fr);} }
+  .stat .num{font-family:'IBM Plex Mono', monospace; font-size:30px; font-weight:600; color:var(--purple);}
+  .stat .cap{font-size:13px; color:var(--text-dim); margin-top:4px;}
+
+  /* SECTION HEADERS */
+  section{padding:72px 0;}
+  .sec-head{margin-bottom:40px; max-width:60ch;}
+  .sec-eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--purple);
+    text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px;
+  }
+  h2.sec-title{font-size:clamp(24px,3vw,32px); font-weight:600; margin-bottom:10px;}
+  .sec-desc{color:var(--text-dim); font-size:15px;}
+
+  /* SKILLS */
+  .skill-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:800px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-card{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:22px;}
+  .skill-card h3{font-size:14px; color:var(--teal); margin-bottom:14px; text-transform:uppercase; letter-spacing:.05em; font-family:'IBM Plex Mono', monospace; font-weight:500;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-size:12.5px; padding:6px 10px; border:1px solid var(--line); border-radius:5px;
+    color:var(--text-dim); background:var(--surface-2);
+  }
+
+  /* DASHBOARD GRID */
+  .dash-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  @media (max-width:820px){ .dash-grid{grid-template-columns:1fr;} }
+  .dash-card{
+    background:var(--surface); border:1px solid var(--line-soft); border-radius:10px;
+    padding:22px; display:flex; flex-direction:column; gap:16px;
+  }
+  .dash-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:.08em;
+  }
+  .dash-card h3{font-size:18px; font-weight:600; margin-top:4px;}
+  .dash-card .desc{font-size:13.5px; color:var(--text-dim);}
+  .chart-box{background:var(--surface-2); border:1px solid var(--line-soft); border-radius:8px; padding:14px;}
+  .insights{list-style:none; display:flex; flex-direction:column; gap:6px;}
+  .insights li{font-size:13px; color:var(--text-dim); display:flex; gap:8px;}
+  .insights li::before{content:"→"; color:var(--purple); flex-shrink:0;}
+  .note{font-size:11.5px; color:var(--text-faint); font-style:italic; border-top:1px solid var(--line-soft); padding-top:12px;}
+
+  /* EXPERIENCE */
+  .timeline{border-left:2px solid var(--line); padding-left:28px; display:flex; flex-direction:column; gap:40px;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:""; position:absolute; left:-34px; top:4px; width:11px; height:11px;
+    border-radius:50%; background:var(--purple); border:3px solid var(--bg);
+  }
+  .tl-date{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--teal); margin-bottom:6px;}
+  .tl-item h3{font-size:19px; font-weight:600;}
+  .tl-item .company{color:var(--text-dim); font-size:14px; margin-bottom:10px;}
+  .tl-item p{font-size:14.5px; color:var(--text-dim); max-width:68ch;}
+
+  /* EDU + CERTS */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  @media (max-width:760px){ .two-col{grid-template-columns:1fr;} }
+  .info-card{background:var(--surface); border:1px solid var(--line-soft); border-radius:var(--radius); padding:22px;}
+  .info-card h3{font-size:15px; margin-bottom:4px;}
+  .info-card .meta{font-size:13px; color:var(--text-faint); margin-bottom:12px;}
+  .info-card p{font-size:13.5px; color:var(--text-dim);}
+  .cert-item{display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-bottom:1px solid var(--line-soft);}
+  .cert-item:last-child{border-bottom:none;}
+  .cert-item .name{font-size:14px; font-weight:500;}
+  .cert-item .issuer{font-size:12.5px; color:var(--text-faint);}
+  .cert-item .date{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-dim);}
+
+  /* FOOTER / CONTACT */
+  footer{border-top:1px solid var(--line-soft); padding:64px 0 40px;}
+  .contact-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:28px;}
+  .contact-big{font-size:clamp(24px,4vw,38px); font-family:'Space Grotesk',sans-serif; font-weight:600;}
+  .contact-big a{border-bottom:2px solid var(--purple); transition:color .15s;}
+  .contact-big a:hover{color:var(--purple);}
+  .contact-list{display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--text-dim);}
+  .contact-list a:hover{color:var(--text);}
+  .foot-bottom{margin-top:48px; padding-top:24px; border-top:1px solid var(--line-soft); font-size:12.5px; color:var(--text-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .dot-live{animation:none;}
+    *{scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="mark">SK</span> Sodiq Kadiri</div>
+    <nav class="links nav-mobile-hide">
+      <a href="#work">Dashboards</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="mailto:tuk2wole@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot-live"></span> Business Intelligence Associate · Lagos, Nigeria</div>
+        <h1 class="headline">I turn operational noise into <span class="accent">dashboards people actually trust.</span></h1>
+        <p class="sub">8+ years in business intelligence, analytics, and AI/LLM evaluation. I build the reporting layer that keeps IT, HR, and CX operations honest, using SQL, Python, Power BI, Tableau, BigQuery, and dbt.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:tuk2wole@gmail.com">Email me</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/kolawole-s-kadiri" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-outline" href="https://github.com/Kolakad" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-outline" href="#" id="cv-link">Download CV</a>
+        </div>
+      </div>
+
+      <!-- Signature element: live ops tile -->
+      <div class="tile">
+        <div class="tile-head">
+          <span>ops_monitor.dashboard</span>
+          <span class="status"><span class="dot-live"></span>LIVE</span>
+        </div>
+        <div class="tile-body">
+          <div class="tile-card">
+            <div class="label">Assets Tracked</div>
+            <div class="num" id="count-assets">0</div>
+          </div>
+          <div class="tile-card">
+            <div class="label">Avg. Fleet Age</div>
+            <div class="num up">2.55 yrs</div>
+          </div>
+          <div class="tile-card tile-full">
+            <div class="label">License Utilization</div>
+            <div class="bars">
+              <div class="bar-row"><span style="width:64px">Zoho</span><div class="bar-track"><div class="bar-fill" style="width:92%; background:var(--purple);"></div></div><span>92%</span></div>
+              <div class="bar-row"><span style="width:64px">KnowBe4</span><div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--coral);"></div></div><span>OVER</span></div>
+              <div class="bar-row"><span style="width:64px">VPN</span><div class="bar-track"><div class="bar-fill" style="width:76%; background:var(--teal);"></div></div><span>76%</span></div>
+            </div>
+          </div>
+          <div class="tile-card">
+            <div class="label">Past EOL</div>
+            <div class="num warn">1,571</div>
+          </div>
+          <div class="tile-card">
+            <div class="label">Dashboards Shipped</div>
+            <div class="num">12+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat"><div class="num">8+</div><div class="cap">Years in BI &amp; analytics</div></div>
+      <div class="stat"><div class="num">4,966</div><div class="cap">Devices tracked in one asset dashboard</div></div>
+      <div class="stat"><div class="num">12+</div><div class="cap">Tools: SQL, Python, Power BI, Tableau, dbt…</div></div>
+      <div class="stat"><div class="num">2</div><div class="cap">Functions covered: HR &amp; CX/Digital Ops</div></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Capability</div>
+      <h2 class="sec-title">What I bring to a data team</h2>
+      <p class="sec-desc">A mix of dashboard building, data engineering, and enough time on the ground to know which metric actually matters and which one's just noise.</p>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-card">
+        <h3>BI &amp; Visualization</h3>
+        <div class="tag-row">
+          <span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Executive Dashboards</span>
+          <span class="tag">Monitoring Dashboards</span><span class="tag">Alerting Systems</span><span class="tag">KPI Measurement</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Data Engineering</h3>
+        <div class="tag-row">
+          <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Snowflake</span>
+          <span class="tag">BigQuery</span><span class="tag">dbt</span><span class="tag">ETL</span><span class="tag">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Operational Domains</h3>
+        <div class="tag-row">
+          <span class="tag">Flight Ops Analytics</span><span class="tag">Reliability Metrics</span><span class="tag">Safety Metrics</span>
+          <span class="tag">People Analytics</span><span class="tag">Root Cause Analysis</span><span class="tag">GIS Analysis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PORTFOLIO -->
+  <section id="work">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Selected Work</div>
+      <h2 class="sec-title">Dashboard portfolio</h2>
+      <p class="sec-desc">These are rebuilt versions of dashboards I've designed and maintained, plus a few concept pieces to show how I'd approach a domain I haven't worked in yet. Numbers are sanitized, but the structure and logic behind each one are real.</p>
+    </div>
+
+    <div class="dash-grid">
+
+      <!-- 1: IT Asset & License Inventory -->
+      <div class="dash-card">
+        <div>
+          <div class="dash-tag">IT Operations</div>
+          <h3>IT Asset &amp; License Inventory</h3>
+          <p class="desc">Tracks seat usage against contract limits across Slack, Zoho, KnowBe4, and VPN licensing so procurement never buys blind.</p>
+        </div>
+        <div class="chart-box">
+          <svg viewBox="0 0 300 130" width="100%" height="130">
+            <text x="0" y="12" fill="#95a0bd" font-size="9" font-family="IBM Plex Mono">Slack Active</text>
+            <rect x="0" y="16" width="300" height="10" rx="2" fill="#1c2438"/>
+            <rect x="0" y="16" width="290" height="10" rx="2" fill="#7c6cff"/>
+            <text x="0" y="42" fill="#95a0bd" font-size="9" font-family="IBM Plex Mono">Zoho Prof.</text>
+            <rect x="0" y="46" width="300" height="10" rx="2" fill="#1c2438"/>
+            <rect x="0" y="46" width="245" height="10" rx="2" fill="#7c6cff"/>
+            <rect x="245" y="46" width="22" height="10" rx="2" fill="#29d9c4"/>
+            <text x="0" y="72" fill="#95a0bd" font-size="9" font-family="IBM Plex Mono">KnowBe4</text>
+            <rect x="0" y="76" width="300" height="10" rx="2" fill="#1c2438"/>
+            <rect x="0" y="76" width="213" height="10" rx="2" fill="#7c6cff"/>
+            <rect x="213" y="76" width="87" height="10" rx="2" fill="#ff6b5e"/>
+            <text x="0" y="102" fill="#95a0bd" font-size="9" font-family="IBM Plex Mono">Defguard VPN</text>
+            <rect x="0" y="106" width="300" height="10" rx="2" fill="#1c2438"/>
+            <rect x="0" y="106" width="228" height="10" rx="2" fill="#7c6cff"/>
+            <rect x="228" y="106" width="72" height="10" rx="2" fill="#29d9c4"/>
+          </svg>
+        </div>
+        <ul class="insights">
+          <li>Flags over-contract exposure (KnowBe4 at 888 seats over limit) before renewal talks</li>
+          <li>Separates assigned-within-limit, over-limit, and available seats per tool</li>
+          <li>Feeds procurement decisions on downgrade vs. renegotiate</li>
+        </ul>
+      </div>
+
+      <!-- 2: New Hire Hardware Provisioning -->
+      <div class="dash-card">
+        <div>
+          <div class="dash-tag">IT Operations</div>
+          <h3>New-Hire Hardware Provisioning</h3>
+          <p class="desc">Matches incoming hire volume against what's actually on the shelf (laptops, mice, Yubikeys), so onboarding doesn't stall waiting on hardware.</p>
+        </div>
+        <div class="chart-box">
+          <svg viewBox="0 0 300 130" width="100%" height="130">
+            <line x1="0" y1="90" x2="300" y2="90" stroke="#ff6b5e" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="0" y="8" fill="#95a0bd" font-size="8" font-family="IBM Plex Mono">Deployable Stock vs Threshold</text>
+            <g font-family="IBM Plex Mono" font-size="9" fill="#e8ecf5">
+              <rect x="10" y="30" width="34" height="70" rx="2" fill="#7c6cff"/>
+              <text x="27" y="45" text-anchor="middle" font-size="10">621</text>
+              <text x="27" y="115" text-anchor="middle" fill="#95a0bd" font-size="8">Earph.</text>
+
+              <rect x="70" y="55" width="34" height="45" rx="2" fill="#7c6cff"/>
+              <text x="87" y="70" text-anchor="middle" font-size="10">203</text>
+              <text x="87" y="115" text-anchor="middle" fill="#95a0bd" font-size="8">Headph.</text>
+
+              <rect x="130" y="45" width="34" height="55" rx="2" fill="#7c6cff"/>
+              <text x="147" y="60" text-anchor="middle" font-size="10">263</text>
+              <text x="147" y="115" text-anchor="middle" fill="#95a0bd" font-size="8">Laptop</text>
+
+              <rect x="190" y="40" width="34" height="60" rx="2" fill="#7c6cff"/>
+              <text x="207" y="55" text-anchor="middle" font-size="10">336</text>
+              <text x="207" y="115" text-anchor="middle" fill="#95a0bd" font-size="8">Mice</text>
+
+              <rect x="250" y="15" width="34" height="85" rx="2" fill="#7c6cff"/>
+              <text x="267" y="30" text-anchor="middle" font-size="10">476</text>
+              <text x="267" y="115" text-anchor="middle" fill="#95a0bd" font-size="8">Yubikey</text>
+            </g>
+          </svg>
+        </div>
+        <ul class="insights">
+          <li>Red threshold line shows minimum safe stock per device category</li>
+          <li>Surfaces a 32-day purchase-to-arrival lead time for laptops in the same view</li>
+          <li>Week-over-week deltas (▲▼) catch stock drawdowns before they become blockers</li>
+        </ul>
+      </div>
+
+      <!-- 3: Laptop Lifecycle Health -->
+      <div class="dash-card">
+        <div>
+          <div class="dash-tag">Asset Inventory</div>
+          <h3>Laptop Fleet Lifecycle Health</h3>
+          <p class="desc">Full-fleet view of 4,966 machines by status and age band, built to trigger refresh cycles before devices become a support burden.</p>
+        </div>
+        <div class="chart-box">
+          <svg viewBox="0 0 300 130" width="100%" height="130">
+            <g transform="translate(60,65)">
+              <circle r="45" fill="none" stroke="#1c2438" stroke-width="16"/>
+              <circle r="45" fill="none" stroke="#7c6cff" stroke-width="16" stroke-dasharray="103 180" stroke-dashoffset="0" transform="rotate(-90)"/>
+              <circle r="45" fill="none" stroke="#ff6b5e" stroke-width="16" stroke-dasharray="89 180" stroke-dashoffset="-103" transform="rotate(-90)"/>
+              <circle r="45" fill="none" stroke="#29d9c4" stroke-width="16" stroke-dasharray="56 180" stroke-dashoffset="-192" transform="rotate(-90)"/>
+              <text x="0" y="5" text-anchor="middle" fill="#e8ecf5" font-size="14" font-family="IBM Plex Mono" font-weight="600">4,966</text>
+            </g>
+            <g font-family="IBM Plex Mono" font-size="9" fill="#95a0bd">
+              <rect x="150" y="15" width="8" height="8" fill="#7c6cff"/><text x="163" y="23">1–3 yrs · 1,822</text>
+              <rect x="150" y="33" width="8" height="8" fill="#ff6b5e"/><text x="163" y="41">Over 3 yrs · 1,570</text>
+              <rect x="150" y="51" width="8" height="8" fill="#29d9c4"/><text x="163" y="59">Under 1 yr · 992</text>
+              <rect x="150" y="69" width="8" height="8" fill="#5c6787"/><text x="163" y="77">No data · 582</text>
+            </g>
+            <text x="0" y="122" fill="#5c6787" font-size="8" font-family="IBM Plex Mono">Avg. age 2.55 yrs · 1,571 past 3-yr EOL</text>
+          </svg>
+        </div>
+        <ul class="insights">
+          <li>End-of-life threshold (3 years) flags 1,571 units for refresh budgeting</li>
+          <li>Status split (assigned, archived, damaged, stolen) feeds loss and damage reporting</li>
+          <li>Arrival trend line exposes procurement timing gaps months in advance</li>
+        </ul>
+      </div>
+
+      <!-- 4: Facility Management -->
+      <div class="dash-card">
+        <div>
+          <div class="dash-tag">Facility Management</div>
+          <h3>Workspace &amp; Facility Utilization</h3>
+          <p class="desc">Concept dashboard: desk occupancy, meeting-room turnover, and open maintenance tickets by floor, for lease and staffing decisions.</p>
+        </div>
+        <div class="chart-box">
+          <svg viewBox="0 0 300 130" width="100%" height="130">
+            <text x="0" y="8" fill="#95a0bd" font-size="8" font-family="IBM Plex Mono">Occupancy by Floor</text>
+            <g font-family="IBM Plex Mono" font-size="9">
+              <text x="0" y="26" fill="#95a0bd">Fl. 1</text>
+              <rect x="40" y="18" width="240" height="10" rx="2" fill="#1c2438"/>
+              <rect x="40" y="18" width="204" height="10" rx="2" fill="#29d9c4"/>
+              <text x="288" y="26" fill="#e8ecf5" text-anchor="end">85%</text>
+
+              <text x="0" y="46" fill="#95a0bd">Fl. 2</text>
+              <rect x="40" y="38" width="240" height="10" rx="2" fill="#1c2438"/>
+              <rect x="40" y="38" width="132" height="10" rx="2" fill="#7c6cff"/>
+              <text x="288" y="46" fill="#e8ecf5" text-anchor="end">55%</text>
+
+              <text x="0" y="66" fill="#95a0bd">Fl. 3</text>
+              <rect x="40" y="58" width="240" height="10" rx="2" fill="#1c2438"/>
+              <rect x="40" y="58" width="228" height="10" rx="2" fill="#ff6b5e"/>
+              <text x="288" y="66" fill="#e8ecf5" text-anchor="end">95%</text>
+
+              <text x="0" y="86" fill="#95a0bd">Fl. 4</text>
+              <rect x="40" y="78" width="240" height="10" rx="2" fill="#1c2438"/>
+              <rect x="40" y="78" width="96" height="10" rx="2" fill="#29d9c4"/>
+              <text x="288" y="86" fill="#e8ecf5" text-anchor="end">40%</text>
+            </g>
+            <text x="0" y="112" fill="#5c6787" font-size="8" font-family="IBM Plex Mono">Open maintenance tickets: 14 · Avg resolution: 2.1 days</text>
+          </svg>
+        </div>
+        <ul class="insights">
+          <li>Over-capacity floors (95%) flagged in red for immediate desk-booking review</li>
+          <li>Ticket aging feeds a weekly facilities standup instead of an inbox</li>
+          <li>Same shared-data-model approach used across the IT asset dashboards above</li>
+        </ul>
+      </div>
+
+      <!-- 5: CX / Digital Ops Performance -->
+      <div class="dash-card">
+        <div>
+          <div class="dash-tag">CX &amp; Digital Ops</div>
+          <h3>Support Performance &amp; SLA Tracker</h3>
+          <p class="desc">A weekly look at ticket resolution time and SLA compliance across CX and digital operations. The kind of tracker that catches burnout before it turns into attrition.</p>
+        </div>
+        <div class="chart-box">
+          <svg viewBox="0 0 300 130" width="100%" height="130">
+            <text x="0" y="8" fill="#95a0bd" font-size="8" font-family="IBM Plex Mono">Resolution Time (hrs), 8-week trend</text>
+            <polyline points="0,60 40,52 80,58 120,40 160,44 200,30 240,34 280,20" fill="none" stroke="#7c6cff" stroke-width="2.5"/>
+            <g fill="#7c6cff"><circle cx="0" cy="60" r="2.5"/><circle cx="40" cy="52" r="2.5"/><circle cx="80" cy="58" r="2.5"/><circle cx="120" cy="40" r="2.5"/><circle cx="160" cy="44" r="2.5"/><circle cx="200" cy="30" r="2.5"/><circle cx="240" cy="34" r="2.5"/><circle cx="280" cy="20" r="2.5"/></g>
+            <line x1="0" y1="35" x2="300" y2="35" stroke="#ff6b5e" stroke-dasharray="4 3" stroke-width="1"/>
+            <text x="284" y="32" fill="#ff6b5e" font-size="7" font-family="IBM Plex Mono">SLA target</text>
+            <g font-family="IBM Plex Mono" font-size="9" fill="#e8ecf5">
+              <text x="0" y="100">SLA compliance</text>
+              <text x="280" y="100" text-anchor="end" fill="#29d9c4">94.2%</text>
+              <text x="0" y="116">Tickets closed / wk</text>
+              <text x="280" y="116" text-anchor="end">1,284</text>
+            </g>
+          </svg>
+        </div>
+        <ul class="insights">
+          <li>Resolution time trending down toward SLA target over 8 weeks</li>
+          <li>Compliance % pairs with volume so gains aren't read as "just fewer tickets"</li>
+          <li>Same automated-reporting approach used to replace manual weekly reports at Hugo</li>
+        </ul>
+      </div>
+
+      <!-- 6: Executive KPI Overview -->
+      <div class="dash-card">
+        <div>
+          <div class="dash-tag">Leadership View</div>
+          <h3>Executive KPI Overview</h3>
+          <p class="desc">A single-screen roll-up for leadership: headcount, cost per hire, asset spend, and support health. This is the summary layer that sits above every dashboard on this page.</p>
+        </div>
+        <div class="chart-box">
+          <svg viewBox="0 0 300 130" width="100%" height="130">
+            <g font-family="IBM Plex Mono">
+              <rect x="0" y="0" width="140" height="55" rx="6" fill="#171f33" stroke="#26304a"/>
+              <text x="10" y="18" font-size="8" fill="#95a0bd">Headcount</text>
+              <text x="10" y="40" font-size="16" fill="#e8ecf5" font-weight="600">1,240</text>
+              <text x="130" y="40" font-size="8" fill="#29d9c4" text-anchor="end">▲3.1%</text>
+
+              <rect x="150" y="0" width="150" height="55" rx="6" fill="#171f33" stroke="#26304a"/>
+              <text x="160" y="18" font-size="8" fill="#95a0bd">Cost / Hire</text>
+              <text x="160" y="40" font-size="16" fill="#e8ecf5" font-weight="600">$412</text>
+              <text x="290" y="40" font-size="8" fill="#ff6b5e" text-anchor="end">▲6.4%</text>
+
+              <rect x="0" y="65" width="140" height="55" rx="6" fill="#171f33" stroke="#26304a"/>
+              <text x="10" y="83" font-size="8" fill="#95a0bd">Asset Spend MTD</text>
+              <text x="10" y="105" font-size="16" fill="#e8ecf5" font-weight="600">$86.2k</text>
+              <text x="130" y="105" font-size="8" fill="#29d9c4" text-anchor="end">▼2.0%</text>
+
+              <rect x="150" y="65" width="150" height="55" rx="6" fill="#171f33" stroke="#26304a"/>
+              <text x="160" y="83" font-size="8" fill="#95a0bd">Support Health</text>
+              <text x="160" y="105" font-size="16" fill="#29d9c4" font-weight="600">Green</text>
+            </g>
+          </svg>
+        </div>
+        <ul class="insights">
+          <li>One screen, four functions, so no leader has to open five dashboards just to get a read on the business</li>
+          <li>Color-only status (green/amber/red) so non-technical stakeholders read it in seconds</li>
+          <li>Drill-through links back to each of the operational dashboards above</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head">
+      <div class="sec-eyebrow">Track Record</div>
+      <h2 class="sec-title">Experience</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">JANUARY 2022 TO PRESENT</div>
+        <h3>Business Intelligence Associate</h3>
+        <div class="company">Hugo, Lagos, Nigeria</div>
+        <p>I design and maintain the dashboards and reporting tools our HR and CX/Digital Operations teams rely on day to day. Most of my time goes into cleaning up messy data, automating reports that used to be built by hand, and turning a vague business ask into something people can actually act on. I work mainly in Apps Script, BigQuery, Power Query, and whatever BI tool the team has standardized on.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">JULY 2020 TO JANUARY 2022</div>
+        <h3>Data Analyst</h3>
+        <div class="company">Data Science Nigeria, Lagos, Nigeria</div>
+        <p>This is where I learned to be picky about data quality. I handled the full prep process myself: importing and cleaning flat files and text files, writing the SQL to pull what was needed, and reshaping messy data across formats until it was actually usable. That groundwork made the analysis that followed faster and a lot more trustworthy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + CERTS -->
+  <section>
+    <div class="two-col">
+      <div class="info-card">
+        <h3>Education</h3>
+        <div class="meta">B.Sc. Physics, Second Class Upper Division · 2014–2019</div>
+        <p>Federal University of Agriculture, Abeokuta. I served as Librarian for the National Association of Physics Students, FUNAAB Chapter, and wrote my thesis on the geophysical and geotechnical investigation of a proposed construction site in South Western Nigeria. That project is really where I first applied statistics to real-world data to answer a practical question: is this site safe to build on.</p>
+      </div>
+      <div class="info-card">
+        <h3>Certifications</h3>
+        <div class="cert-item">
+          <div><div class="name">SQL for Data Analytics</div><div class="issuer">Udemy, SQL Masterclass</div></div>
+          <div class="date">Aug 2024</div>
+        </div>
+        <div class="cert-item">
+          <div><div class="name">Python Developer</div><div class="issuer">DataCamp</div></div>
+          <div class="date">Nov 2020</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="sec-eyebrow">Get in touch</div>
+        <div class="contact-big"><a href="mailto:tuk2wole@gmail.com">tuk2wole@gmail.com</a></div>
+      </div>
+      <div class="contact-list">
+        <a href="tel:+2349050174811">+234 905 017 4811</a>
+        <a href="https://www.linkedin.com/in/kolawole-s-kadiri" target="_blank" rel="noopener">LinkedIn: Kolawole S. Kadiri</a>
+        <a href="https://github.com/Kolakad" target="_blank" rel="noopener">GitHub: Kolakad</a>
+        <span>Lagos, Nigeria</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Sodiq Kolawole Kadiri</span>
+      <span>Built for portfolio purposes. Dashboard data is illustrative.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // count-up animation for asset tile
+  (function(){
+    var el = document.getElementById('count-assets');
+    if(!el) return;
+    var target = 4966, dur = 1400, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start)/dur, 1);
+      el.textContent = Math.floor(p * target).toLocaleString();
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString();
+    }
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      el.textContent = target.toLocaleString();
+    } else {
+      requestAnimationFrame(step);
+    }
+  })();
+</script>
+
+</body>
+</html>
